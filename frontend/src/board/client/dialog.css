@@ -1,0 +1,98 @@
+.dialog {
+  width: min(460px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 26px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 25px 80px #0008;
+}
+
+.dialog::backdrop {
+  background: #060a14b3;
+  backdrop-filter: blur(3px);
+}
+
+.dialog-header,
+.dialog-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dialog-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 15%, var(--surface));
+  color: var(--accent);
+}
+
+.danger-icon {
+  background: var(--danger-surface);
+  color: var(--danger);
+}
+
+.dialog-close {
+  margin: -4px -4px 0 0;
+}
+
+.dialog h2 {
+  margin-top: 14px;
+  font: 800 1.55rem/1.25 var(--title-font);
+  letter-spacing: -0.04em;
+}
+
+.dialog p {
+  margin-top: 6px;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.dialog-fields {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.dialog-fields label {
+  display: grid;
+  gap: 7px;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.optional {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.dialog-fields input,
+.dialog-fields textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--control-border);
+  border-radius: 9px;
+  background: var(--background);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.dialog-fields textarea {
+  resize: vertical;
+}
+
+.dialog-fields input::placeholder,
+.dialog-fields textarea::placeholder {
+  color: var(--icon);
+}
+
+.dialog-actions {
+  justify-content: end;
+  margin-top: 23px;
+}

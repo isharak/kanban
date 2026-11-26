@@ -1,25 +1,63 @@
-# Kanban Project Manager
+# Kanban
 
-## Instructions
+A single, five-column board with persistent card order and column names.
 
-This is a skeleton project to be the basis for your Kanban project for Week 1 of the Complete AI Coder Course. See the course resources for more.
+Requires Node.js 22.14 or later.
 
-You should clone this repo within your projects directory with:
+```sh
+cd frontend
+npm ci
+npm run dev
+```
 
-`git clone https://github.com/ed-donner/kanban.git`
+Open http://localhost:3000.
 
-And then refine the AGENTS.md before using in your Coding Agent of choice.
+## ThunderID sign-in
 
-If you don't have git installed, you can [install it here](https://git-scm.com/install/) and you might need to reboot afterwards.
+1. In ThunderID, create a confidential **Full-stack App** with hosted sign-in, the authorization code grant, and `client_secret_basic`. Register `http://localhost:3000/api/auth/callback/thunderid` as an authorized redirect URI. Use the exact origin at which you open Kanban.
+2. Copy `frontend/.env.example` to `frontend/.env.local`. Set `AUTH_URL` to the Kanban origin, `AUTH_THUNDERID_ISSUER` to the `issuer` from ThunderID's OpenID discovery document, and `AUTH_THUNDERID_ID` and `AUTH_THUNDERID_SECRET` to the client credentials. Generate `AUTH_SECRET` with `openssl rand -base64 32`.
+3. Restart Next.js and open the origin in `AUTH_URL`. For a local ThunderID with a self-signed certificate, trust its certificate in the browser and launch Node with `NODE_EXTRA_CA_CERTS` set to the absolute path of that certificate.
 
-## Contributing your AGENTS.md
+Signed-in users work on the same board. Sign out ends the Kanban session.
 
-If you have suggested AGENTS.md changes that have worked well for you, please contribute them to benefit other students! Follow the instructions linked [here](https://edwarddonner.com/pr) to raise a PR to put it in community_contributions. Name your file something like ED_DONNER_AGENTS.md but with your name..
+Kanban shows the account name and email from the ThunderID ID token. In the ThunderID application's **Token** settings, map `name` to the `profile` scope and `email` to the `email` scope, and include both attributes in the ID token. Sign in again after changing these settings.
 
-I can't wait to see your changes.
+If this checkout has the local ThunderID instance in `frontend/data/thunderid`, run `./start.sh` from that directory. Use this command from `frontend` to start Kanban with the local certificate.
 
-## Posting your app
+```sh
+NODE_EXTRA_CA_CERTS="$PWD/data/thunderid/config/certs/server.cert" npm run dev -- --hostname 127.0.0.1
+```
 
-When you've successfully built a Kanban app, if you'd like to post about it on LinkedIn and tag me, then I'll weigh in to amplify your success and draw more attention to your achievements.
+The local test account is in `frontend/data/thunderid-login.txt`.
 
-If you see other students doing this, please weigh in yourself to add your support and encouragement. It's so helpful for the community if we support each other.
+## Board storage and API
+
+The app seeds `frontend/data/board.sqlite` on first use. Set `KANBAN_DB_PATH` to use a different file on a writable, durable disk.
+
+The board API exposes `GET /api/board` and `PATCH /api/board`. Each change includes the revision from the last board response.
+
+```json
+{"expectedRevision":0,"change":{"type":"renameColumn","columnId":"backlog","name":"Ideas"}}
+```
+
+## Project layout
+
+```text
+frontend/
+  src/app/            Next.js pages, API route, and global styles
+  src/auth/           ThunderID sign-in and session configuration
+  src/board/model.ts  Shared board rules and API types
+  src/board/client/   Board components, styles, saving, and drag interactions
+  src/board/server/   Request validation, SQLite storage, schema, and seed data
+  tests/              Unit, integration, and browser tests
+```
+
+```sh
+npm test
+npm run typecheck
+npm run build
+npx playwright install chromium firefox webkit
+npm run test:e2e
+```
+
+Playwright builds the production app and starts a server with a disposable database for each test.

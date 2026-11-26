@@ -1,0 +1,244 @@
+<style>
+  #kanban-colour-themes .theme-board {
+    --canvas: #eef7f9;
+    --lane: #e1eef2;
+    --paper: #ffffff;
+    --ink: #153244;
+    --muted-ink: #435c69;
+    --edge: #c8dee6;
+    --key: #006d77;
+    --key-ink: #ffffff;
+    --backlog: #7898a8;
+    --todo: #567fa4;
+    --progress: #007f88;
+    --review: #ab781d;
+    --done: #43846c;
+    background: var(--canvas);
+    color: var(--ink);
+    border: 1px solid var(--edge);
+    border-radius: 15px;
+    overflow: hidden;
+    font: 400 0.875rem/1.45 system-ui, sans-serif;
+  }
+  #kanban-colour-themes [data-variant="Forest"] .theme-board {
+    --canvas: #f1f4ec;
+    --lane: #e3eadc;
+    --paper: #fcfdf8;
+    --ink: #24392b;
+    --muted-ink: #4c6050;
+    --edge: #ced9c9;
+    --key: #356449;
+    --backlog: #839584;
+    --todo: #718258;
+    --progress: #4e786a;
+    --review: #a47237;
+    --done: #4f8452;
+  }
+  #kanban-colour-themes [data-variant="Terracotta"] .theme-board {
+    --canvas: #fbf1e8;
+    --lane: #f1e4d9;
+    --paper: #fffaf5;
+    --ink: #422c27;
+    --muted-ink: #68534a;
+    --edge: #e5d0c3;
+    --key: #a64d36;
+    --backlog: #9e8779;
+    --todo: #9c6571;
+    --progress: #be6244;
+    --review: #ab782e;
+    --done: #708051;
+  }
+  #kanban-colour-themes [data-variant="Midnight"] .theme-board {
+    --canvas: #101827;
+    --lane: #182337;
+    --paper: #202e45;
+    --ink: #f0f4ff;
+    --muted-ink: #b6c4db;
+    --edge: #354563;
+    --key: #92aeff;
+    --key-ink: #111d35;
+    --backlog: #8b9ab5;
+    --todo: #ae9ce8;
+    --progress: #7ea7fc;
+    --review: #e5af68;
+    --done: #6ec5a3;
+  }
+  #kanban-colour-themes .theme-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px clamp(12px, 3vw, 26px);
+    background: var(--paper);
+    border-bottom: 1px solid var(--edge);
+    font-weight: 600;
+  }
+  #kanban-colour-themes .theme-logo {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    border-radius: 7px;
+    background: var(--key);
+    color: var(--key-ink);
+  }
+  #kanban-colour-themes .theme-main {
+    padding: 18px clamp(12px, 3vw, 26px) 22px;
+    background: radial-gradient(ellipse at 95% 0%, color-mix(in srgb, var(--key) 12%, transparent), transparent 58%);
+  }
+  #kanban-colour-themes .theme-project {
+    color: var(--muted-ink);
+    font-size: 0.8125rem;
+  }
+  #kanban-colour-themes .theme-project::before {
+    content: "";
+    display: inline-block;
+    width: 14px;
+    height: 2px;
+    margin-inline-end: 7px;
+    vertical-align: middle;
+    background: var(--review);
+  }
+  #kanban-colour-themes .theme-title {
+    margin: 3px 0 14px;
+    color: var(--ink);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+  #kanban-colour-themes .theme-lanes {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #kanban-colour-themes .theme-lane {
+    --lane-accent: var(--backlog);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 8px 7px;
+    border: 1px solid var(--edge);
+    border-top: 3px solid var(--lane-accent);
+    border-radius: 9px;
+    background: var(--lane);
+  }
+  #kanban-colour-themes .theme-lane:nth-child(2) { --lane-accent: var(--todo); }
+  #kanban-colour-themes .theme-lane:nth-child(3) { --lane-accent: var(--progress); }
+  #kanban-colour-themes .theme-lane:nth-child(4) { --lane-accent: var(--review); }
+  #kanban-colour-themes .theme-lane:nth-child(5) { --lane-accent: var(--done); }
+  #kanban-colour-themes .theme-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-weight: 650;
+  }
+  #kanban-colour-themes .theme-status::before {
+    content: "";
+    flex: 0 0 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--lane-accent);
+  }
+  #kanban-colour-themes .theme-task {
+    flex: 1;
+    min-height: 77px;
+    padding: 8px;
+    border: 1px solid var(--edge);
+    border-radius: 7px;
+    background: var(--paper);
+  }
+  #kanban-colour-themes .theme-task strong {
+    display: block;
+    font-weight: 650;
+  }
+  #kanban-colour-themes .theme-task p {
+    margin: 4px 0 0;
+    color: var(--muted-ink);
+    font-size: 0.8125rem;
+  }
+  #kanban-colour-themes .theme-add {
+    padding: 5px 3px;
+    border: 1px dashed var(--edge);
+    border-radius: 6px;
+    color: var(--key);
+    text-align: center;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  @media (max-width: 650px) {
+    #kanban-colour-themes .theme-lanes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 435px) {
+    #kanban-colour-themes .theme-lanes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+
+<div id="kanban-colour-themes" class="viz-carousel" aria-label="Kanban colour themes">
+  <section data-variant="Ocean" aria-label="Ocean, sea glass and teal">
+    <div class="theme-board">
+      <div class="theme-header"><span class="theme-logo"><i data-lucide="columns-3" aria-hidden="true"></i></span>Kanban</div>
+      <div class="theme-main">
+        <p class="theme-project">Website redesign</p>
+        <h2 class="theme-title">Project board</h2>
+        <div class="theme-lanes">
+          <section class="theme-lane"><h3 class="theme-status">Backlog</h3><article class="theme-task"><strong>Research competitor sites</strong><p>Collect navigation and onboarding examples.</p></article><span class="theme-add">+ Add card</span></section>
+          <section class="theme-lane"><h3 class="theme-status">To Do</h3><article class="theme-task"><strong>Write homepage copy</strong><p>Draft the headline and calls to action.</p></article><span class="theme-add">+ Add card</span></section>
+          <section class="theme-lane"><h3 class="theme-status">In Progress</h3><article class="theme-task"><strong>Design homepage wireframes</strong><p>Explore layouts for the hero and footer.</p></article><span class="theme-add">+ Add card</span></section>
+          <section class="theme-lane"><h3 class="theme-status">In Review</h3><article class="theme-task"><strong>Review sitemap</strong><p>Confirm page hierarchy with the team.</p></article><span class="theme-add">+ Add card</span></section>
+          <section class="theme-lane"><h3 class="theme-status">Done</h3><article class="theme-task"><strong>Kick off the redesign</strong><p>Agree on project goals and scope.</p></article><span class="theme-add">+ Add card</span></section>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section data-variant="Forest" aria-label="Forest, sage and pine" hidden>
+    <div class="theme-board">
+      <div class="theme-header"><span class="theme-logo"><i data-lucide="columns-3" aria-hidden="true"></i></span>Kanban</div>
+      <div class="theme-main">
+        <p class="theme-project">Website redesign</p>
+        <h2 class="theme-title">Project board</h2>
+        <div class="theme-lanes">
+          <section class="theme-lane"><h3 class="theme-status">Backlog</h3><article class="theme-task"><strong>Research competitor sites</strong><p>Collect navigation and onboarding examples.</p></article><span class="theme-add">+ Add card</span></section>
+          <section class="theme-lane"><h3 class="theme-status">To Do</h3><article class="theme-task"><strong>Write homepage copy</strong><p>Draft the headline and calls to action.</p></article><span class="theme-add">+ Add card</span></section>
+          <section class="theme-lane"><h3 class="theme-status">In Progress</h3><article class="theme-task"><strong>Design homepage wireframes</strong><p>Explore layouts for the hero and footer.</p></article><span class="theme-add">+ Add card</span></section>
+          <section class="theme-lane"><h3 class="theme-status">In Review</h3><article class="theme-task"><strong>Review sitemap</strong><p>Confirm page hierarchy with the team.</p></article><span class="theme-add">+ Add card</span></section>
+          <section class="theme-lane"><h3 class="theme-status">Done</h3><article class="theme-task"><strong>Kick off the redesign</strong><p>Agree on project goals and scope.</p></article><span class="theme-add">+ Add card</span></section>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section data-variant="Terracotta" aria-label="Terracotta, cream and clay" hidden>
+    <div class="theme-board">
+      <div class="theme-header"><span class="theme-logo"><i data-lucide="columns-3" aria-hidden="true"></i></span>Kanban</div>
+      <div class="theme-main">
+        <p class="theme-project">Website redesign</p>
+        <h2 class="theme-title">Project board</h2>
+        <div class="theme-lanes">
+          <section class="theme-lane"><h3 class="theme-status">Backlog</h3><article class="theme-task"><strong>Research competitor sites</strong><p>Collect navigation and onboarding examples.</p></article><span class="theme-add">+ Add card</span></section>
+          <section class="theme-lane"><h3 class="theme-status">To Do</h3><article class="theme-task"><strong>Write homepage copy</strong><p>Draft the headline and calls to action.</p></article><span class="theme-add">+ Add card</span></section>
+          <section class="theme-lane"><h3 class="theme-status">In Progress</h3><article class="theme-task"><strong>Design homepage wireframes</strong><p>Explore layouts for the hero and footer.</p></article><span class="theme-add">+ Add card</span></section>
+          <section class="theme-lane"><h3 class="theme-status">In Review</h3><article class="theme-task"><strong>Review sitemap</strong><p>Confirm page hierarchy with the team.</p></article><span class="theme-add">+ Add card</span></section>
+          <section class="theme-lane"><h3 class="theme-status">Done</h3><article class="theme-task"><strong>Kick off the redesign</strong><p>Agree on project goals and scope.</p></article><span class="theme-add">+ Add card</span></section>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section data-variant="Midnight" aria-label="Midnight, ink and periwinkle" hidden>
+    <div class="theme-board">
+      <div class="theme-header"><span class="theme-logo"><i data-lucide="columns-3" aria-hidden="true"></i></span>Kanban</div>
+      <div class="theme-main">
+        <p class="theme-project">Website redesign</p>
+        <h2 class="theme-title">Project board</h2>
+        <div class="theme-lanes">
+          <section class="theme-lane"><h3 class="theme-status">Backlog</h3><article class="theme-task"><strong>Research competitor sites</strong><p>Collect navigation and onboarding examples.</p></article><span class="theme-add">+ Add card</span></section>
+          <section class="theme-lane"><h3 class="theme-status">To Do</h3><article class="theme-task"><strong>Write homepage copy</strong><p>Draft the headline and calls to action.</p></article><span class="theme-add">+ Add card</span></section>
+          <section class="theme-lane"><h3 class="theme-status">In Progress</h3><article class="theme-task"><strong>Design homepage wireframes</strong><p>Explore layouts for the hero and footer.</p></article><span class="theme-add">+ Add card</span></section>
+          <section class="theme-lane"><h3 class="theme-status">In Review</h3><article class="theme-task"><strong>Review sitemap</strong><p>Confirm page hierarchy with the team.</p></article><span class="theme-add">+ Add card</span></section>
+          <section class="theme-lane"><h3 class="theme-status">Done</h3><article class="theme-task"><strong>Kick off the redesign</strong><p>Agree on project goals and scope.</p></article><span class="theme-add">+ Add card</span></section>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

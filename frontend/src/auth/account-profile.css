@@ -1,0 +1,121 @@
+.profile-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 17rem;
+  min-height: 44px;
+  padding: 5px 9px 5px 5px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--column-background);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.profile-trigger:hover,
+.profile-trigger:has(+ :popover-open) {
+  border-color: var(--control-border);
+}
+
+.profile-trigger > svg {
+  flex-shrink: 0;
+  color: var(--icon);
+}
+
+.profile-trigger:has(+ :popover-open) > svg {
+  rotate: 180deg;
+}
+
+.profile-trigger-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-avatar {
+  display: grid;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 20%, var(--column-background));
+  color: var(--accent-hover);
+  font-size: 0.8125rem;
+  font-weight: 750;
+}
+
+.profile-panel {
+  position: absolute;
+  inset: calc(var(--header-height) + 8px) max(var(--gutter), calc((100% - var(--board-max)) / 2)) auto auto;
+  width: min(19.5rem, calc(100% - 2 * var(--gutter)));
+  max-height: calc(100dvh - var(--header-height) - 16px);
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--column-background);
+  box-shadow: 0 12px 34px #0006;
+  color: var(--text);
+}
+
+.profile-panel h2 {
+  font: 750 0.9375rem/1.4 var(--title-font);
+}
+
+.profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+
+.profile-identity .profile-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  font-size: 1rem;
+}
+
+.profile-name {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.profile-email,
+.profile-provider {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+.profile-provider {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+
+.profile-provider dd {
+  margin: 0;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.profile-actions {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.profile-actions .button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding-inline: 12px;
+}

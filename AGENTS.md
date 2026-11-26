@@ -1,4 +1,4 @@
-# Kanban Project
+colur the# Kanban Project
 
 ## Business Requirements
 
@@ -16,18 +16,20 @@
 
 - Implemented as a modern NextJS app, client rendered
 - The NextJS app should be created in a subdirectory `frontend`
-- No persistence
-- No user management for the MVP
+- Persist the single board in SQLite through Next.js Route Handlers
+- Require ThunderID sign-in for the shared board and its API
 - Use popular libraries
 - As simple as possible but with an elegant UI
 
 ## Color Scheme
 
-- Accent Yellow: `#ecad0a` - accent lines, highlights
-- Blue Primary: `#209dd7` - links, key sections
-- Purple Secondary: `#753991` - submit buttons, important actions
-- Dark Navy: `#032147` - main headings
-- Gray Text: `#888888` - supporting text, labels
+Use the Midnight palette.
+
+- Deep navy `#101827` for the board background
+- Ink navy `#182337` for columns and slate navy `#202e45` for cards and dialogs
+- Periwinkle `#92aeff` for primary actions and focus rings
+- Soft white `#f0f4ff` for headings and cool gray `#b6c4db` for supporting text
+- Slate `#8b9ab5`, lavender `#ae9ce8`, blue `#7ea7fc`, amber `#e5af68`, and mint `#6ec5a3` for the five columns
 
 ## Strategy
 

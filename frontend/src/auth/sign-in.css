@@ -1,0 +1,64 @@
+.sign-in-page {
+  display: grid;
+  min-height: calc(100svh - 69px);
+  place-items: center;
+  padding: 28px var(--gutter);
+  background: radial-gradient(
+    ellipse at 50% 6%,
+    color-mix(in srgb, var(--accent) 14%, transparent),
+    transparent 55%
+  );
+}
+
+.sign-in-panel {
+  width: min(100%, 420px);
+  padding: clamp(22px, 5vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 18px 55px #0004;
+}
+
+.sign-in-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 15%, var(--surface));
+  color: var(--accent);
+}
+
+.sign-in-panel h1 {
+  font: 800 1.8rem/1.15 var(--title-font);
+  letter-spacing: -0.045em;
+}
+
+.sign-in-panel p {
+  margin-top: 8px;
+  color: var(--text-muted);
+}
+
+.sign-in-panel form {
+  margin-top: 24px;
+}
+
+.sign-in-panel button {
+  width: 100%;
+}
+
+.sign-in-panel .sign-in-feedback {
+  margin-top: 14px;
+  font-size: 0.875rem;
+}
+
+.sign-in-panel [role="alert"] {
+  color: var(--danger);
+}
+
+@media (max-width: 600px) {
+  .sign-in-page {
+    min-height: calc(100svh - 61px);
+  }
+}
